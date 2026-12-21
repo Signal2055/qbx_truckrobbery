@@ -1,31 +1,31 @@
 {
     "error": {
-        "activation_cost": "You need $%s in order to accept this mission...",
-        "get_out_water": "You must get out of the water before planting the bomb...",
-        "truck_moving": "You can't rob a vehicle while it's moving...",
-        "missing_bomb": "It appears you don't have a bomb...",
-        "active_police": "You need at least %s police in order to activate this mission...",
-        "already_active": "Someone is already carrying out a mission...",
-        "no_truck_spawned": "It looks like there is an issue spawning the armored truck...",
-        "truck_escaped": "The truck has escaped! Mission Failed."
+        "activation_cost": "The manifest costs $%s. The fixer doesn't do credit.",
+        "get_out_water": "You can't set the charge out here...",
+        "truck_moving": "The convoy has to be stopped before you can breach it...",
+        "missing_bomb": "You need a breaching charge...",
+        "active_police": "The grid is watching too closely right now...",
+        "already_active": "A convoy is already running its route...",
+        "no_truck_spawned": "Something went wrong finding the convoy...",
+        "truck_escaped": "The convoy made its drop. Route burned."
     },
     "success": {
-        "looted": "You've successfully looted the truck"
+        "looted": "Manifest secured. Take what the Directorate was moving."
     },
     "mission": {
-        "ask_for_mission": "Ask for a mission",
-        "sender": "The Boss",
-        "subject": "New Target",
-        "message": "So you are intrested in making some money huh? Good. Sending you the location now. You better hurry before someone else hits this truck first!"
+        "ask_for_mission": "Buy a convoy manifest",
+        "sender": "The Fixer",
+        "subject": "Route Purchased",
+        "message": "Directorate logistics run, paid and routed. Light or heavy hauler — you won't know till you see it. Hit it before the window closes."
     },
     "info": {
-        "plant_bomb": "Plant the bomb",
-        "planting_bomb": "Planting the bomb...",
-        "bomb_timer": "Timer set to %s seconds! Stand clear!",
-        "loot_truck": "Loot the truck",
-        "looting_truck": "Looting the truck...",
-        "alert_title": "Armored Truck Robbery Attempt",
-        "alert_desc": "An Armored Truck is being robbed!",
-        "truck_spotted": "The truck has been spotted! Get to it before anyone else does!"
+        "plant_bomb": "Set breaching charge",
+        "planting_bomb": "Setting charge...",
+        "bomb_timer": "Charge armed — %s seconds! Stand clear!",
+        "loot_truck": "Crack the hold",
+        "looting_truck": "Stripping the hold...",
+        "alert_title": "Convoy Interdiction",
+        "alert_desc": "A Directorate supply convoy is being hit!",
+        "truck_spotted": "Convoy's on route. Get to it before it makes the drop."
     }
 }

@@ -1,5 +1,7 @@
 return {
-    numRequiredPolice = 2, -- Minimum required police to activate mission
+    numRequiredPolice = 0, -- Signal reskin: no police in this world. The
+                           -- machine response replaces the cop gate and the
+                           -- dispatch — see alertPolice below.
     activationCost = 500, -- How much is the activation of the mission (clean from the bank)
     missionCooldown = 2700 * 1000, -- Timer every how many missions you can do, default is 600 seconds
 
@@ -10,6 +12,8 @@ return {
     ---@field probability? number 0.0 to 1.0, the independent probability of the reward being present. Defaults to 1.0
 
     ---@type Reward[]
+    -- Signal reskin: a Directorate supply convoy carries the things the chain
+    -- feeds on. Rarely, a sealed case straight off the manifest.
     rewards = {
         {
             item = 'black_money',
@@ -17,16 +21,37 @@ return {
             maxAmount = 450,
         },
         {
-            item = 'security_card_01',
-            probability = 0.05
+            item = 'military_hardware',
+            minAmount = 1,
+            maxAmount = 2,
+            probability = 0.5,
+        },
+        {
+            item = 'high_density_power_cell',
+            minAmount = 1,
+            maxAmount = 2,
+            probability = 0.4,
+        },
+        {
+            item = 'data_shard',
+            minAmount = 1,
+            maxAmount = 3,
+            probability = 0.5,
+        },
+        {
+            item = 'secure_case',
+            probability = 0.08,
         }
     },
     timeToDetonation = 30, -- Time in seconds till bomb detonation after placement
     driverWeapon = `WEAPON_COMBATPISTOL`, -- Weapon of the driver
     passengerWeapon = `WEAPON_COMBATSHOTGUN`, -- Weapon of the passenger
     backPassengerWeapon = `WEAPON_TACTICALRIFLE`,
-    truckModel = `Stockade`, -- Model of the truck
-    guardModel = `s_m_m_security_01`, -- Model of the guard
+    -- Signal reskin: two convoy classes. Light logistics rolls a Future Shock
+    -- Brutus; the heavy data convoy rolls the Terrorbyte — a rolling server
+    -- the Directorate would rather lose a district than lose the drive.
+    truckModels = { `brutus2`, `terbyte` },
+    guardModel = `borg`, -- [assets]/borg_android — the convoy is crewed by machines
 
     truckSpawns = { -- Possible truck spawn locations
         vec4(-281.05, -617.55, 33.35, 276.51), -- Daily Globe International
@@ -39,22 +64,16 @@ return {
         vec4(255.49, 278.25, 105.59, 67.0), -- Behind Pacific Bank
     },
 
+    -- Signal reskin: no police dispatch exists. When a convoy is spotted the
+    -- convoy's own beacon trips the grid — an observation lands on the
+    -- spotter's record and a machine investigation rolls toward the truck.
     alertPolice = function(src, coords)
-        local msg = locale("info.alert_desc")
-        local alertData = {
-            title = locale('info.alert_title'),
-            coords = {
-                x = coords.x,
-                y = coords.y,
-                z = coords.z
-            },
-            description = msg
-        }
-        local numCops, copSrcs = exports.qbx_core:GetDutyCountType('leo')
-        for i = 1, numCops do
-            local copSrc = copSrcs[i]
-            TriggerClientEvent('police:client:policeAlert', copSrc, coords, msg)
-            TriggerClientEvent('qb-phone:client:addPoliceAlert', copSrc, alertData)
+        local cid = exports.signal_core:SignalGetCitizenId(src)
+        if cid then
+            exports.signal_intel:SignalRecordObservation(cid, 'convoy_raid',
+                vector3(coords.x, coords.y, coords.z), 75, 'convoy:manifest',
+                'armored_convoy', 25)
         end
+        exports.signal_intel:SignalRequestInvestigation(coords.x, coords.y, coords.z, 'convoy_raid')
     end
 }
